@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- =====================================
+         LEFT COLUMN: Board Stage & Player Bars
+         ===================================== -->
+    <section class="board-stage">
+      <!-- Top Player Bar -->
+      <div id="top-player" class="player-bar">
+        <div class="player-info">
+          <span class="player-avatar">♚</span>
+          <div>
+            <div class="player-name">Bot · Medium</div>
+            <div class="captured-row"></div>
+          </div>
+        </div>
+        <div class="player-right">
+          <span class="turn-dot"></span>
+          <div class="player-clock">10:00</div>
+        </div>
+      </div>
+
+      <!-- Framed 8x8 Chessboard + Modals -->
+      <div class="board-frame">
+        <div id="board" class="board" role="grid" aria-label="Chessboard"></div>
+
+        <!-- Pawn Promotion Modal -->
+        <div id="promo-modal" class="promo-modal hidden">
+          <div class="promo-box">
+            <p>Choose Promotion</p>
+            <div id="promo-choices" class="promo-choices"></div>
+          </div>
+        </div>
+
+        <!-- On-Board Final Judgement Overlay -->
+        <div id="result-overlay" class="result-overlay hidden" role="dialog" aria-live="assertive">
+          <div id="result-card" class="result-card">
+            <div id="result-icon" class="result-icon">🏆</div>
+            <h2 id="result-title" class="result-title">You Won!</h2>
+            <p id="result-subtitle" class="result-subtitle">by Checkmate</p>
+            <div class="result-actions">
+              <button id="result-play-btn" class="result-btn primary">Play Again</button>
+              <button id="result-dismiss-btn" class="result-btn secondary">View Board</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Player Bar -->
+      <div id="bottom-player" class="player-bar">
+        <div class="player-info">
+          <span class="player-avatar">♔</span>
+          <div>
+            <div class="player-name">White</div>
+            <div class="captured-row"></div>
+          </div>
+        </div>
+        <div class="player-right">
+          <span class="turn-dot"></span>
+          <div class="player-clock">10:00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RIGHT COLUMN: Controls & Move Ledger
+         ===================================== -->
+    <aside class="sidebar">
+      <!-- Brand Header & Utility Switches -->
+      <header class="brand-bar">
+        <div class="brand-title">
+          <span class="brand-emblem">♞</span>
+          <h1>Chess Arena</h1>
+        </div>
+        <div class="utility-btns">
+          <button id="sound-toggle" class="util-btn" aria-label="Toggle sound" title="Sound">🔊</button>
+          <button id="theme-toggle" class="util-btn" aria-label="Switch color theme" title="Theme">🌙</button>
+        </div>
+      </header>
+
+      <!-- Live Status Banner -->
+      <div id="status-banner" class="status-banner">White's Turn</div>
+
+      <!-- Mode Segmented Switch -->
+      <div class="panel-group">
+        <span class="panel-label">Game Mode</span>
+        <div class="segmented-control" role="group" aria-label="Game mode">
+          <button class="seg-btn active" data-mode="bot">🤖 vs Bot</button>
+          <button class="seg-btn" data-mode="pvp">👥 2 Players</button>
+        </div>
+      </div>
+
+      <!-- Bot Difficulty Chips -->
+      <div id="difficulty-group" class="panel-group">
+        <span class="panel-label">Bot Difficulty</span>
+        <div class="diff-grid" role="group" aria-label="Bot difficulty">
+          <button class="diff-btn" data-diff="easy">Easy</button>
+          <button class="diff-btn active" data-diff="medium">Medium</button>
+          <button class="diff-btn" data-diff="hard">Hard</button>
+          <button class="diff-btn" data-diff="expert">Expert</button>
+        </div>
+      </div>
+
+      <!-- Time Control Chips -->
+      <div class="panel-group">
+        <span class="panel-label">Time Control</span>
+        <div class="time-grid" role="group" aria-label="Time control">
+          <button class="time-btn active" data-time="600">10 min</button>
+          <button class="time-btn" data-time="300">5 min</button>
+          <button class="time-btn" data-time="60">1 min</button>
+          <button class="time-btn" data-time="0">∞ Off</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Move Notation Ledger -->
+      <div class="history-panel">
+        <div class="history-header">
+          <span>Move History</span>
+          <span id="move-count" class="move-count">0 moves</span>
+        </div>
+        <div id="move-list" class="move-list">
+          <p class="empty-history">Make a move to start the game.</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-row">
+        <button id="flip-btn" class="tool-btn" title="Flip Board">⇅ Flip</button>
+        <button id="undo-btn" class="tool-btn" title="Undo Move">↩ Undo</button>
+      </div>
+      <button id="action-btn" class="primary-btn">Retry</button>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2026 By Aayush Mishra</p>
+      </footer>
+    </aside>
+
+  </div>
+</body>
+</html>
